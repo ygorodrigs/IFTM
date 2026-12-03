@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/jogo.js" defer type="module"></script>
+    <title>Par ou Ímpar</title>
+</head>
+
+<body class="game-page">
+    <header class="game-header">
+        <div class="game-difficulty">
+            <label for="nivelDificuldade">Dificuldade:</label>
+            <select id="nivelDificuldade">
+                <option value="2000">Fácil</option>
+                <option value="1000">Médio</option>
+                <option value="500">Difícil</option>
+            </select>
+        </div>
+
+        <p class="game-player">Jogador: <span id="nomeUsuario"></span></p>
+
+        <form class="formBotoes">
+            <input type="button" value="iniciar" id="botaoPlay">
+            <input type="button" value="pausar" id="botaoPause">
+            <input type="button" value="parar" id="botaoStop">
+            <input type="button" value="sair" id="botaoSair">
+        </form>
+    </header>
+
+    <div class="boxNumAleatorio">
+        <p id="numAleatorio">—</p>
+    </div>
+
+    <footer class="game-stats">
+        <p>Total: <span id="total">—</span></p>
+        <p>Acertos: <span id="acertos">—</span> (<span id="porcentagemAcertos">0%</span>)</p>
+        <p>Erros: <span id="erros">—</span></p>
+        <p>Tempo: <span id="tempo">00</span>s</p>
+    </footer>
+</body>
+
+</html>

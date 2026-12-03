@@ -11,7 +11,6 @@ public class App {
 
     public static void menu() {
         int op = 0;
-
         do {
             System.out.println("\nFIGURA");
             System.out.println("1- Círculo");
@@ -23,12 +22,10 @@ public class App {
 
             if (op >= 1 && op <= 3) {
                 FigurasGeometricas figura = le(op);
-                
                 submenu(figura, op);
             } else if (op != 4) {
                 System.out.println("Opção inválida!");
             }
-
         } while (op != 4);
 
         System.out.println("Programa encerrado!");
@@ -44,19 +41,16 @@ public class App {
                 System.out.print("Digite o raio do círculo: ");
                 double raio = s.nextDouble();
                 return new FigurasGeometricas(xc, yc, raio);
-
             case 2:
                 System.out.print("Digite a base do triângulo: ");
                 double base = s.nextDouble();
                 System.out.print("Digite a altura do triângulo: ");
                 double altura = s.nextDouble();
                 return new FigurasGeometricas(base, altura);
-
             case 3:
                 System.out.print("Digite o lado do quadrado: ");
                 double lado = s.nextDouble();
                 return new FigurasGeometricas(lado);
-
             default:
                 return null;
         }
