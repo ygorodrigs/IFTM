@@ -25,7 +25,7 @@ const configuracoes = {
     500: { duracao: 30 }
 };
 
-document.getElementById("botaoPlay").addEventListener("click", function () {
+document.getElementById("botaoIniciar").addEventListener("click", function () {
     if (estadoJogo === "pausado") {
         iniciarIntervalos();
         return;
@@ -44,7 +44,7 @@ document.getElementById("botaoPlay").addEventListener("click", function () {
     iniciarIntervalos();
 });
 
-document.getElementById("botaoPause").addEventListener("click", function () {
+document.getElementById("botaoPausar").addEventListener("click", function () {
     if (estadoJogo !== "ativo") {
         return;
     }
@@ -53,7 +53,7 @@ document.getElementById("botaoPause").addEventListener("click", function () {
     estadoJogo = "pausado";
 });
 
-document.getElementById("botaoStop").addEventListener("click", function () {
+document.getElementById("botaoParar").addEventListener("click", function () {
     limparIntervalos();
     estadoJogo = "parado";
     numeroAtual = null;
@@ -70,6 +70,16 @@ document.getElementById("botaoStop").addEventListener("click", function () {
 document.getElementById("botaoSair").addEventListener("click", function () {
     localStorage.removeItem("usuarioLogado");
     window.location.href = "index.html";
+});
+
+nivelDificuldade.addEventListener("change", function () {
+    if (estadoJogo !== "ativo") {
+        return;
+    }
+
+    intervaloJogo = Number(nivelDificuldade.value);
+    limparIntervalos();
+    iniciarIntervalos();
 });
 
 numero.addEventListener("click", function () {
@@ -97,6 +107,11 @@ function iniciarIntervalos() {
         if (tempoRestante <= 0) {
             limparIntervalos();
             estadoJogo = "finalizado";
+            if (numeroAtual !== null && !numeroRespondido && numeroAtual % 2 === 0) {
+                erros++;
+                numeroRespondido = true;
+                atualizarEstatisticas();
+            }
         }
     }, 1000);
 }
@@ -107,10 +122,18 @@ function limparIntervalos() {
 }
 
 function gerarNumero() {
+    if (numeroAtual !== null && !numeroRespondido && numeroAtual % 2 === 0) {
+        erros++;
+    }
+
     numeroAtual = Math.floor(Math.random() * 100) + 1;
     numero.textContent = numeroAtual;
     numeroRespondido = false;
-    total++;
+
+    if (numeroAtual % 2 === 0) {
+        total++;
+    }
+
     atualizarEstatisticas();
 }
 

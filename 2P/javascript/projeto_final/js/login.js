@@ -1,9 +1,14 @@
-document.getElementById("botaoLogin").addEventListener("click", function () {
-    const username = document.getElementById("username");
+document.querySelector("form").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    fazerLogin();
+});
+
+function fazerLogin() {
+    const usuario = document.getElementById("usuario");
     const senha = document.getElementById("senha");
 
-    if (username.value.trim() === "" || senha.value.trim() === "") {
-        alert("Preencha usuário e senha!"); // Depois pode trocar pelo jAlertWifi
+    if (usuario.value.trim() === "" || senha.value.trim() === "") {
+        alert("Preencha usuário e senha!");
         return;
     }
 
@@ -14,22 +19,37 @@ document.getElementById("botaoLogin").addEventListener("click", function () {
         return;
     }
 
-    const users = JSON.parse(dadosSalvos);
+    let users;
+
+    try {
+        users = JSON.parse(dadosSalvos);
+    } catch (erro) {
+        localStorage.removeItem("users");
+        alert("Usuário inexistente.");
+        return;
+    }
+
+    if (!users || !Array.isArray(users.usuarios)) {
+        localStorage.removeItem("users");
+        alert("Usuário inexistente.");
+        return;
+    }
+
     let usuarioEncontrado = false;
 
     for (let i = 0; i < users.usuarios.length; i++) {
-        if (users.usuarios[i].usuario === username.value && users.usuarios[i].senha === senha.value) {
+        if (users.usuarios[i].usuario === usuario.value && users.usuarios[i].senha === senha.value) {
             usuarioEncontrado = true;
             break;
         }
     }
 
     if (usuarioEncontrado) {
-        localStorage.setItem("usuarioLogado", username.value);
+        localStorage.setItem("usuarioLogado", usuario.value);
         window.location.href = "jogo.html";
     } else {
         alert("Usuário inexistente ou senha incorreta.");
-        username.value = "";
+        usuario.value = "";
         senha.value = "";
     }
-});
+}

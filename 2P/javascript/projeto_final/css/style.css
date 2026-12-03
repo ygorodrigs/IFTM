@@ -1,38 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
 
+
+
 * {
     box-sizing: border-box;
     padding: 0px;
     margin: 0px;
-    font-family: "Redaction 50", serif;
+    font-family: "Orbitron", sans-serif;
 }
 
 .formBotoes {
     display: flex;
     justify-content: flex-end;
     gap: 20px;
+    /* border: 2px solid red; */
 }
 
 .formBotoes input[type="button"] {
-    padding: 8px 0;
-    color: #fff;
-    background: transparent;
-    border: 0;
+    padding: 8px 12px;
+    color: #222;
+    background: #fff;
+    border: 1px solid #999;
+    /* border-radius: 4px; */
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: color 0.15s, transform 0.15s;
+    transition: background-color 0.15s, transform 0.15s;
 }
 
 .formBotoes input[type="button"]:hover {
-    color: #ccc;
+    background: #eee;
 }
 
 .formBotoes input[type="button"]:active {
     transform: scale(0.9);
 }
 
-.game-page {
+.paginaJogo {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -40,7 +44,7 @@
     background: #fff;
 }
 
-.game-header {
+.cabecalhoJogo {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
@@ -51,25 +55,25 @@
     background: #222;
 }
 
-.game-difficulty {
+.dificuldadeJogo {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.game-difficulty select {
+.dificuldadeJogo select {
     padding: 6px 8px;
 }
 
-.game-player {
+.jogadorJogo {
     text-align: center;
 }
 
-.game-header .formBotoes {
+.cabecalhoJogo .formBotoes {
     padding: 0;
 }
 
-.auth-page {
+.paginaAutenticacao {
     min-height: 100vh;
     display: grid;
     place-items: center;
@@ -108,7 +112,7 @@
     font-size: 16px;
 }
 
-.container-auth input[type="button"] {
+.container-auth input[type="submit"] {
     margin-top: 12px;
     border: 0;
     background: #222;
@@ -116,7 +120,7 @@
     cursor: pointer;
 }
 
-.container-auth input[type="button"]:hover {
+.container-auth input[type="submit"]:hover {
     background: #444;
 }
 
@@ -124,11 +128,19 @@
     margin-top: 20px;
 }
 
+.container-auth .instrucoesLogin {
+    margin: -12px 0 20px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 .container-auth a {
     color: #0645ad;
 }
 
 .boxNumAleatorio {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -139,9 +151,21 @@
 .boxNumAleatorio p {
     font-size: clamp(5rem, 18vw, 14rem);
     line-height: 1;
+    cursor: pointer;
 }
 
-.game-stats {
+.instrucoesJogo {
+    position: absolute;
+    right: 24px;
+    width: min(220px, 20vw);
+    padding: 12px 14px;
+    border-left: 2px solid #ccc;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.estatisticasJogo {
     position: fixed;
     right: 0;
     bottom: 0;
@@ -155,36 +179,49 @@
     background: #222;
 }
 
-.game-stats p {
+.estatisticasJogo p {
     white-space: nowrap;
 }
 
 @media (max-width: 760px) {
-    .game-page {
+    .paginaJogo {
         padding-bottom: 96px;
     }
 
-    .game-header {
+    .cabecalhoJogo {
         grid-template-columns: 1fr;
         justify-items: center;
         gap: 12px;
     }
 
-    .game-player {
+    .jogadorJogo {
         grid-row: 1;
     }
 
-    .game-difficulty {
+    .dificuldadeJogo {
         grid-row: 2;
     }
 
-    .game-header .formBotoes {
+    .cabecalhoJogo .formBotoes {
         grid-row: 3;
         justify-content: center;
         gap: 16px;
     }
 
-    .game-stats {
+    .boxNumAleatorio {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .instrucoesJogo {
+        position: static;
+        width: min(100%, 320px);
+        border-left: 0;
+        border-top: 2px solid #ccc;
+        text-align: center;
+    }
+
+    .estatisticasJogo {
         flex-wrap: wrap;
         gap: 8px 20px;
         padding: 12px 16px;

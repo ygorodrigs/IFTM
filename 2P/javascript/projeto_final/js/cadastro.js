@@ -1,4 +1,9 @@
-document.getElementById("botaoCadastrar").addEventListener("click", function () {
+document.querySelector("form").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    cadastrarUsuario();
+});
+
+function cadastrarUsuario() {
     const usuario = document.getElementById("usuario").value.trim();
     const senha = document.getElementById("senha").value;
     const confirmarSenha = document.getElementById("confirmarSenha").value;
@@ -16,7 +21,18 @@ document.getElementById("botaoCadastrar").addEventListener("click", function () 
 
     // 2. Recupera a lista atual ou cria a estrutura inicial
     const dadosSalvos = localStorage.getItem("users");
-    const users = dadosSalvos ? JSON.parse(dadosSalvos) : { usuarios: [] };
+    let users = { usuarios: [] };
+
+    if (dadosSalvos) {
+        try {
+            const dados = JSON.parse(dadosSalvos);
+            if (dados && Array.isArray(dados.usuarios)) {
+                users = dados;
+            }
+        } catch (erro) {
+            users = { usuarios: [] };
+        }
+    }
 
     // 3. Impede cadastro duplicado
     for (let i = 0; i < users.usuarios.length; i++) {
@@ -32,4 +48,4 @@ document.getElementById("botaoCadastrar").addEventListener("click", function () 
 
     alert("Cadastro realizado com sucesso!");
     window.location.href = "index.html";
-});
+}

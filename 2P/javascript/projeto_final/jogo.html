@@ -9,9 +9,9 @@
     <title>Par ou Ímpar</title>
 </head>
 
-<body class="game-page">
-    <header class="game-header">
-        <div class="game-difficulty">
+<body class="paginaJogo">
+    <header class="cabecalhoJogo">
+        <div class="dificuldadeJogo">
             <label for="nivelDificuldade">Dificuldade:</label>
             <select id="nivelDificuldade">
                 <option value="2000">Fácil</option>
@@ -20,21 +20,24 @@
             </select>
         </div>
 
-        <p class="game-player">Jogador: <span id="nomeUsuario"></span></p>
+        <p class="jogadorJogo">Jogador: <span id="nomeUsuario"></span></p>
 
         <form class="formBotoes">
-            <input type="button" value="iniciar" id="botaoPlay">
-            <input type="button" value="pausar" id="botaoPause">
-            <input type="button" value="parar" id="botaoStop">
+            <input type="button" value="iniciar" id="botaoIniciar">
+            <input type="button" value="pausar" id="botaoPausar">
+            <input type="button" value="parar" id="botaoParar">
             <input type="button" value="sair" id="botaoSair">
         </form>
     </header>
 
     <div class="boxNumAleatorio">
         <p id="numAleatorio">—</p>
+        <aside class="instrucoesJogo">
+            Após iniciar, clique nos números pares antes que mudem. Cada par vale um acerto; a dificuldade define a velocidade.
+        </aside>
     </div>
 
-    <footer class="game-stats">
+    <footer class="estatisticasJogo">
         <p>Total: <span id="total">—</span></p>
         <p>Acertos: <span id="acertos">—</span> (<span id="porcentagemAcertos">0%</span>)</p>
         <p>Erros: <span id="erros">—</span></p>
